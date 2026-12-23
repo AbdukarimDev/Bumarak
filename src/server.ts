@@ -1,4 +1,15 @@
 import dotenv from "dotenv";
 dotenv.config();
+import app from "./app";
+import mongoose from "mongoose";
 
-console.log("PORT:", process.env.PORT);
+mongoose
+  .connect(process.env.MONGO_URL as string, {})
+  .then((data) => {
+    console.log("MongoDB connection succed");
+    const PORT = process.env.PORT ?? 3011;
+    app.listen(PORT, function () {
+      console.log("The server is running successfully on port: ${PORT}");
+    });
+  })
+  .catch((err) => console.log("ERROR on connection MongoDB", err));
