@@ -1,3 +1,4 @@
-// Architectural pattern: MVC, DI, MVP
+import dotenv from "dotenv";
+dotenv.config();
 
-//Design pattern: MiddleWhere, Decotar
+console.log("PORT:", process.env.PORT);
