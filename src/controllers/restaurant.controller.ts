@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { T } from "../libs/types/common";
-import MemberService from "../models/MemberService";
+import MemberService from "../models/Member.Service";
 
 const restaurantController: T = {};
 restaurantController.goHome = (req: Request, res: Response) => {
