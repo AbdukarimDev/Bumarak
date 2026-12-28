@@ -1,3 +1,19 @@
+/* Project Standarts: 
+ - Loging standarts
+ - Naming standarts
+  function, mmethod, variable => CAMEL
+  class => PASCAL
+  folder => KEBAB
+  css => SNAKE
+  -ERROR handling
+
+
+  Traditional Api 
+  Rest Api 
+  GraphQL Api
+  ...
+  */
+
 function getSquareNumbers(numbers: number[]): object[] {
   let result: object[] = [];
 
