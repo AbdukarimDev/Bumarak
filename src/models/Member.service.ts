@@ -1,5 +1,6 @@
-import Errors, { Message } from "../libs/Errors";
+import Errors, { HttpCode, Message } from "../libs/Errors";
 import { Member, MemberInput } from "../libs/types/member";
+import { MemberType } from "../libs/enums/member.enum";
 import MemberModel from "../schema/Member.model";
 
 class MemberService {
@@ -11,16 +12,18 @@ class MemberService {
 
   public async processSignUp(input: MemberInput): Promise<Member> {
     const exist = await this.memberModel
-      .findOne({ memberType: MemberType.RESTAURANT })
+      .findOne({ memberPhone: input.memberPhone })
       .exec();
-    console.log("exist:", exist);
 
-    if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+    if (exist) {
+      throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+    }
 
     try {
       const result = await this.memberModel.create(input);
       result.memberPassword = "";
-      return result;
+
+      return result.toObject() as Member;
     } catch (err) {
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }

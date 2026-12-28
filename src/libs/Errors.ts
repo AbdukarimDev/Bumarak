@@ -18,11 +18,11 @@ export enum Message {
 
 class Errors extends Error {
   public code: HttpCode;
-  public message: Message;
+
   constructor(statusCode: HttpCode, statusMessage: Message) {
-    super();
-    this.message = statusCode;
-    this.message = statusMessage;
+    super(statusMessage);
+    this.code = statusCode;
+    this.name = "Errors";
   }
 }
 

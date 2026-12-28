@@ -1,60 +1,58 @@
 import mongoose, { Schema } from "mongoose";
 import { MemberStatus, MemberType } from "../libs/enums/member.enum";
 
-const memberSchema = new Schema({
+const memberSchema = new Schema(
+  {
     memberType: {
-        type: String, 
-        enum: MemberType
-        default: MemberType.USER,
+      type: String,
+      enum: Object.values(MemberType),
+      default: MemberType.USER,
     },
 
     memberStatus: {
-        type: String,
-        enum: 
-        default: MemberStatus.ACTIVE,
+      type: String,
+      enum: Object.values(MemberStatus),
+      default: MemberStatus.ACTIVE,
     },
 
     memberNick: {
-        type: String, 
-        index: {unique: true, sparse: true }, 
-        reuqire: true, 
-    }, 
+      type: String,
+      index: { unique: true, sparse: true },
+      required: true,
+    },
 
     memberPhone: {
-        type: String, 
-        index: { unique: true, sparse: true }, 
-        required: true,
+      type: String,
+      index: { unique: true, sparse: true },
+      required: true,
     },
 
     memberPassword: {
-        type: String, 
-        select: false,
-        required: true,
-
+      type: String,
+      select: false,
+      required: true,
     },
 
     memberAdress: {
-        type: String, 
+      type: String,
     },
 
     memberDesc: {
-        type: String,
-
+      type: String,
     },
 
     memberImage: {
-        type: String,
+      type: String,
     },
 
     memberPoints: {
-        type: Number,
-        default: 0,
+      type: Number,
+      default: 0,
     },
-
-},
-{
-    timestamps: true
-} //UpdatedAt, CereatedAt
+  },
+  {
+    timestamps: true,
+  },
 );
 
-export default mongoose.model('Member', memberSchema);
+export default mongoose.model("Member", memberSchema);
