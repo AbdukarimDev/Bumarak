@@ -12,7 +12,7 @@ class MemberService {
 
   public async processSignUp(input: MemberInput): Promise<Member> {
     const exist = await this.memberModel
-      .findOne({ memberPhone: input.memberPhone })
+      .findOne({ memberType: MemberType.RESTAURANT })
       .exec();
 
     if (exist) {
