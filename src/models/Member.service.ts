@@ -51,7 +51,15 @@ class MemberService {
       throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
     }
 
-    return await this.memberModel.findById(member._id).exec();
+    const result = await this.memberModel.findById(member._id).exec();
+
+    if (!result) {
+      throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
+    }
+
+    result.memberPassword = "";
+
+    return result.toObject() as Member;
   }
 }
 
