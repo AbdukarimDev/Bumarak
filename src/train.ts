@@ -13,34 +13,49 @@
   GraphQL Api
   ...
   */
-function calculateSumOfNumbers(arr: any[]) {
-  let sum = 0;
 
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] === "number") {
-      sum += arr[i];
-    }
-  }
+//30.12.2026- MIT TASK P
 
-  return sum;
-}
+function objectToArray(obj: object): any[] {
+  const result: any[] = [];
 
-console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
-// 45
-
-function getSquareNumbers(numbers: number[]): object[] {
-  let result: object[] = [];
-
-  for (let i = 0; i < numbers.length; i++) {
-    let obj = {
-      number: numbers[i],
-      square: numbers[i] * numbers[i],
-    };
-
-    result.push(obj);
+  for (let key in obj) {
+    result.push([key, (obj as any)[key]]);
   }
 
   return result;
 }
 
-console.log(getSquareNumbers([1, 2, 3]));
+console.log(objectToArray({ a: 10, b: 20 }));
+
+// function calculateSumOfNumbers(arr: any[]) {
+//   let sum = 0;
+
+//   for (let i = 0; i < arr.length; i++) {
+//     if (typeof arr[i] === "number") {
+//       sum += arr[i];
+//     }
+//   }
+
+//   return sum;
+// }
+
+// console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
+// // 45
+
+// function getSquareNumbers(numbers: number[]): object[] {
+//   let result: object[] = [];
+
+//   for (let i = 0; i < numbers.length; i++) {
+//     let obj = {
+//       number: numbers[i],
+//       square: numbers[i] * numbers[i],
+//     };
+
+//     result.push(obj);
+//   }
+
+//   return result;
+// }
+
+// console.log(getSquareNumbers([1, 2, 3]));
