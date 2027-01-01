@@ -1,9 +1,9 @@
 import express from "express";
 const router = express.Router();
 import memberController from "./controllers/member.controller";
+import restaurantController from "./controllers/restaurant.controller";
 
-router.get("/", (req, res) => {
-  res.send("Server ishlayapti");
-}); // bu shunchaki tekshirish, darsda bunday bo'lmadi
+router.post("/login", memberController.login);
+router.post("/signup", memberController.signup);
 
 export default router;

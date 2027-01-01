@@ -1,3 +1,8 @@
+/* 
+  Traditional FD => BSSR (Admin) => EJS
+  Modern FD => SPA (Users' application) => REACT
+*/
+
 /* Project Standarts: 
  - Loging standarts
  - Naming standarts
@@ -16,17 +21,17 @@
 
 //30.12.2026- MIT TASK P
 
-function objectToArray(obj: object): any[] {
-  const result: any[] = [];
+// function objectToArray(obj: object): any[] {
+//   const result: any[] = [];
 
-  for (let key in obj) {
-    result.push([key, (obj as any)[key]]);
-  }
+//   for (let key in obj) {
+//     result.push([key, (obj as any)[key]]);
+//   }
 
-  return result;
-}
+//   return result;
+// }
 
-console.log(objectToArray({ a: 10, b: 20 }));
+// console.log(objectToArray({ a: 10, b: 20 }));
 
 // function calculateSumOfNumbers(arr: any[]) {
 //   let sum = 0;
