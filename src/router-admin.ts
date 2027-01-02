@@ -1,14 +1,17 @@
 import express from "express";
-import memberController from "./controllers/member.controller";
+const routerAdmin = express.Router();
 import restaurantController from "./controllers/restaurant.controller";
 
-const router = express.Router();
+/**Restaurant */
+routerAdmin.get("/", restaurantController.goHome);
+routerAdmin
+  .get("/login", restaurantController.getLogin)
+  .post("/login", restaurantController.processLogin);
 
-router.get("/", restaurantController.goHome);
-router.get("/login", restaurantController.getLogin);
-router.get("/signup", restaurantController.getSignup);
+routerAdmin
+  .get("/signup", restaurantController.getSignup)
+  .post("/signup", restaurantController.processSignup);
 
-router.post("/login", memberController.login);
-router.post("/signup", memberController.signup);
+routerAdmin.get("/check-me", restaurantController.checkAouthSession);
 
-export default router;
+export default routerAdmin;
