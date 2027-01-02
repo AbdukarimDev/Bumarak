@@ -1,11 +1,20 @@
-function hasProperty(obj: object, key: string): boolean {
-  return Object.prototype.hasOwnProperty.call(obj, key);
+function calculate(str: string): number {
+  const numbers = str.split("+");
+
+  return Number(numbers[0]) + Number(numbers[1]);
 }
 
-console.log(hasProperty({ name: "BMW", model: "M3" }, "model"));
-// true
+console.log(calculate("1 + 3"));
+console.log(calculate("10 + 20"));
 
-console.log(hasProperty({ name: "BMW", model: "M3" }, "color"));
+// function hasProperty(obj: object, key: string): boolean {
+//   return Object.prototype.hasOwnProperty.call(obj, key);
+// }
+
+// console.log(hasProperty({ name: "BMW", model: "M3" }, "model"));
+// // true
+
+// console.log(hasProperty({ name: "BMW", model: "M3" }, "color"));
 // false
 
 /* 
